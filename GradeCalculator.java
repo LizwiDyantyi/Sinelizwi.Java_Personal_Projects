@@ -21,30 +21,46 @@ public class GradeCalculator {
         System.out.print("Select an operation you wish to use: ");
         int choice = scanner.nextInt(); //int is use as it is perfect for option selections (whole numbers)
         
-        double result;
-        if (choice == 1) { //a single '=' assigns a value; a double '==' compares given value
-            result = a + b;
-         } 
-        else if (choice == 2) {
-            result = a -b;
-        }
-        else if (choice == 3) {
-            result = a * b;
-        }
-        else if (choice == 4) {
-            result = a / b;
-        }
-        else {
-            System.out.println("Invalid choice. Please pick from 1-4.");
+        double result =0;
+        /*if-else is suitable for complex but flexible conditions; and switch case 
+        when checking multipe possible values for a single variable (think of as one big menu)*/
+        switch (choice) {
+            case 1: //depending on the choice made by user; case=choice number
+                result = a + b;
+                break; //a clasic bug- breaking stops and exits switch
+
+            case 2:
+                result = a - b;
+                break;
+
+            case 3:
+                result = a * b;
+                break;
+
+            case 4:
+                if (b == 0) {
+                    System.out.println ("Oops! Error: you cannot divide by zero! ");
+                    scanner.close();
+                    return;
+                }
+
+                result = a / b;
+                break;
+
+            default: //runs if no case is match -almost like a final 'else'.
+                System.out.println("Invalid choice. Please pick from 1-4.");
             scanner.close();
             return;
         }
-
-        System.out.println("Result: " + result);
+        
+         System.out.println("Result: " + result);
         scanner.close();
+            
+        }
+
+       
         
        
 
         
     }
-}
